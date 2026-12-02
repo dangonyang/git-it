@@ -28,5 +28,5 @@ const pages: LessonStep[] = [
 ]
 
 export default function Lesson1() {
-    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone']} />
+    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone']} showBranch={false} />
 }

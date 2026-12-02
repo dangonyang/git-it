@@ -28,5 +28,5 @@ const pages: LessonStep[] = [
 ]
 
 export default function Lesson5() {
-    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout', 'status', 'add', 'commit', 'push', 'reset', 'revert', 'pull', 'fetch', 'merge', 'rebase', 'diff', 'log', 'blame']} />
+    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout', 'status', 'add', 'commit', 'push', 'reset', 'revert', 'pull', 'fetch', 'merge', 'rebase', 'diff', 'log', 'blame', 'restore']} />
 }

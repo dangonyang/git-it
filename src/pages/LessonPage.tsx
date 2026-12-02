@@ -11,6 +11,7 @@ type LessonPageProps = {
     pages: LessonStep[]
     allowedGitSubcommands: string[]
     allowedCommands?: string[]
+    showBranch?: boolean
 }
 
 // Every lesson currently allows the same shell commands, so this is the default
@@ -67,7 +68,7 @@ export default function LessonPage({ pages, allowedGitSubcommands, allowedComman
                     <Terminal
                         allowedCommands={allowedCommands}
                         allowedGitSubcommands={allowedGitSubcommands}
-                        showBranch={false}
+                        showBranch={showBranch}
                     />
                 </div>
             </div>
