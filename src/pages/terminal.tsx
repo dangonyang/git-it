@@ -15,6 +15,7 @@ type CommitEntry = {
     author: string;
     date: string;
     message: string;
+    files?: string[]
 };
 
 type TerminalProps = {
@@ -179,6 +180,8 @@ export default function Terminal({ allowedCommands, allowedGitSubcommands, showB
                         delete dir.children[target];
                         return updated;
                     });
+                    setModifiedFiles(prev => prev.filter(f => f !== target));
+                    setStagedFiles(prev => prev.filter(f => f !== target));
                     response = `removed '${target}'`;
                 }
                 break;
@@ -371,6 +374,7 @@ export default function Terminal({ allowedCommands, allowedGitSubcommands, showB
                             author: 'You <you@example.com>',
                             date: new Date().toString(),
                             message,
+                            files: stagedFiles
                         };
                         setCommits(prev => [...prev, newCommit]);
                         setModifiedFiles(prev => prev.filter(f => !stagedFiles.includes(f)));
@@ -459,7 +463,8 @@ export default function Terminal({ allowedCommands, allowedGitSubcommands, showB
                         } else {
                             const last = commits[commits.length - 1];
                             setCommits(prev => prev.slice(0, -1));
-                            setStagedFiles(prev => [...new Set([...prev, last.message])]);
+                            setStagedFiles(prev => [...new Set([...prev, ...(last.files ?? [])])]);
+                            setModifiedFiles(prev => [...new Set([...prev, ...(last.files ?? [])])]);
                             response = `Uncommitted last commit. Changes moved back to staging area.`;
                         }
                     } else {
@@ -554,7 +559,7 @@ export default function Terminal({ allowedCommands, allowedGitSubcommands, showB
                     const blameFile = args[1];
                     if (!blameFile) {
                         response = 'usage: git blame <file>';
-                    } else if (!defaultFs.children[blameFile] && !currentDir.children[blameFile]) {
+                    } else if (!currentDir.children[blameFile]) {
                         response = `fatal: no such path '${blameFile}' in HEAD`;
                     } else {
                         const last = commits[commits.length - 1];

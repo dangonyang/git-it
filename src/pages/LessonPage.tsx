@@ -17,7 +17,7 @@ type LessonPageProps = {
 // Every lesson currently allows the same shell commands, so this is the default
 const DEFAULT_COMMANDS = ['clear', 'cls', 'ls', 'cd', 'cat', 'touch', 'rm', 'mkdir', 'rmdir', 'mv', 'echo', 'git']
 
-export default function LessonPage({ pages, allowedGitSubcommands, allowedCommands = DEFAULT_COMMANDS }: LessonPageProps) {
+export default function LessonPage({ pages, allowedGitSubcommands, allowedCommands = DEFAULT_COMMANDS, showBranch = true }: LessonPageProps) {
     const navigate = useNavigate()
     const [pageIndex, setPageIndex] = useState(0)
 
