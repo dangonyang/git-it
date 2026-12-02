@@ -1,11 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-import './l1terminal.css'
-import logoIcon from '../images/logo.png'
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
-import Terminal from './terminal'
+import LessonPage, {type LessonStep } from './LessonPage'
 
-const pages = [
+const pages: LessonStep[] = [
     {
         title: "Commit 5: Viewing History",
         text: "So far, we’ve seen a lot about commits, but how can we see the history of them?\n\nIn Lesson 3, we learned about the <b>git status</b> command, which helps us find out what branch we’re on, unstaged/staged changes, and whether we’re behind or ahead of our current branch.\n\nNow, let’s learn a new command: <b>git diff</b>.\n\nThis helps us see the exact line-by-line changes between your working files and the last commit, or between two branches.\n\nTry it out!"
@@ -33,68 +28,5 @@ const pages = [
 ]
 
 export default function Lesson5() {
-    const navigate = useNavigate()
-    const [pageIndex, setPageIndex] = useState(0)
-
-    const handleNext = () => {
-        if (pageIndex < pages.length - 1) {
-            setPageIndex(pageIndex + 1)
-        } else {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                colors: ['#ffcdb2', '#B5828C', '#E5989B'],
-                zIndex: 999
-            });
-            setTimeout(() => navigate('/lessons'), 3000);
-        }
-    }
-
-    const handleBack = () => {
-        if (pageIndex > 0) setPageIndex(pageIndex - 1);
-    };
-
-    useEffect(() => {
-        const scrollContainer = document.querySelector('.l1box-content');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-    }, [pageIndex]);
-
-    return (
-        <div className="l1-terminal-page">
-            <div className="logo-wrapper">
-                <img src={logoIcon} alt="logo" className="logo-icon" />
-                <span className="logo">git-it!</span>
-            </div>
-            <div className="container">
-                <div className="l1box-container">
-                    <div className="l1box-header">
-                        <div className="red-dot-btn">
-                            <button className="red-dot-btn" onClick={() => navigate('/lessons')}></button>
-                        </div>
-                    </div>
-                    <div className="l1box">
-                        <div className="l1box-content">
-                            <h1 className="l-title">{pages[pageIndex].title}</h1>
-                            <p className="l-text" dangerouslySetInnerHTML={{ __html: pages[pageIndex].text.replace(/\n/g, '<br/>') }} />
-                            <div className="button-row">
-                                {pageIndex > 0 ? (
-                                    <button className="back-btn" onClick={handleBack}>{"<"}</button>
-                                ) : (
-                                    <div className="spacer"></div>
-                                )}
-                                <button className="next-btn" onClick={handleNext}>
-                                    {pageIndex === pages.length - 1 ? "FINISH" : ">"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <Terminal
-                        allowedCommands={['clear', 'cls', 'ls', 'cd', 'cat', 'git', 'touch', 'mkdir', 'rmdir', 'rm', 'mv', 'echo']}
-                        allowedGitSubcommands={['log', 'status', 'diff', 'blame', 'branch', 'checkout']}
-                        showBranch={true}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout', 'status', 'add', 'commit', 'push', 'reset', 'revert', 'pull', 'fetch', 'merge', 'rebase', 'diff', 'log', 'blame']} />
 }

@@ -1,11 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-import './l1terminal.css'
-import logoIcon from '../images/logo.png'
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
-import Terminal from './terminal'
+import LessonPage, {type LessonStep } from './LessonPage'
 
-const pages = [
+const pages: LessonStep[] = [
     {
         title: "Commit 2: What are branches?",
         text: "Branches are super important in Git. They allow you to work on your own copy of the main code so that changes don't conflict and mess up your entire program. When you're making changes to your project's code, it's important that you do so in your own branch, especially when you're in a team. Can you think of why?\n\nThe reason why is this: let's say you're working on a file, and your teammate makes edits to it at the same time. If both you and your teammate try to merge it into the project's main branch, there will almost always be a merge conflict. Merge conflicts can be very annoying to debug, as you have to compare both you and your teammate's files and see what you want to keep.\n\nSo, what is the moral of the story? <b>Always work on your own branch</b> unless you're sure that working on the main branch won't cause issues."
@@ -33,68 +28,5 @@ const pages = [
 ]
 
 export default function Lesson2() {
-    const navigate = useNavigate()
-    const [pageIndex, setPageIndex] = useState(0)
-
-    const handleNext = () => {
-        if (pageIndex < pages.length - 1) {
-            setPageIndex(pageIndex + 1)
-        } else {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                colors: ['#ffcdb2', '#B5828C', '#E5989B'],
-                zIndex: 999
-            });
-            setTimeout(() => navigate('/lessons'), 3000);
-        }
-    }
-
-    const handleBack = () => {
-        if (pageIndex > 0) setPageIndex(pageIndex - 1);
-    };
-
-    useEffect(() => {
-        const scrollContainer = document.querySelector('.l1box-content');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-    }, [pageIndex]);
-
-    return (
-        <div className="l1-terminal-page">
-            <div className="logo-wrapper">
-                <img src={logoIcon} alt="logo" className="logo-icon" />
-                <span className="logo">git-it!</span>
-            </div>
-            <div className="container">
-                <div className="l1box-container">
-                    <div className="l1box-header">
-                        <div className="red-dot-btn">
-                            <button className="red-dot-btn" onClick={() => navigate('/lessons')}></button>
-                        </div>
-                    </div>
-                    <div className="l1box">
-                        <div className="l1box-content">
-                            <h1 className="l-title">{pages[pageIndex].title}</h1>
-                            <p className="l-text" dangerouslySetInnerHTML={{ __html: pages[pageIndex].text.replace(/\n/g, '<br/>') }} />
-                            <div className="button-row">
-                                {pageIndex > 0 ? (
-                                    <button className="back-btn" onClick={handleBack}>{"<"}</button>
-                                ) : (
-                                    <div className="spacer"></div>
-                                )}
-                                <button className="next-btn" onClick={handleNext}>
-                                    {pageIndex === pages.length - 1 ? "FINISH" : ">"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <Terminal
-                        allowedCommands={['clear', 'cls', 'ls', 'cd', 'cat', 'touch', 'rm', 'mkdir', 'rmdir', 'mv', 'echo', 'git']}
-                        allowedGitSubcommands={['branch', 'checkout']}
-                        showBranch={true}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout']} />
 }
