@@ -1,5 +1,5 @@
 import { Routes, Route, useNavigate } from 'react-router-dom'
-// import Disclaimer from './pages/disclaimer'
+import Disclaimer from './pages/disclaimer'
 import Lessons from './pages/lessons'
 import Register from './pages/register'
 import Login from './pages/login'
@@ -36,7 +36,7 @@ export default function App() {
           <button onClick={() => navigate ('/disclaimer')}>start</button>
         </div>
         } />
-        <Route path = "/disclaimer" element={<Lessons />} />
+        <Route path = "/disclaimer" element={<Disclaimer />} />
         <Route path = "/lessons" element={<Lessons />} />
         <Route path = "/register" element={<Register />} />
         <Route path = "/login" element={<Login />} />
