@@ -1,18 +1,13 @@
-import { useNavigate } from 'react-router-dom'
-import './l1terminal.css'
-import logoIcon from '../images/logo.png'
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
-import Terminal from './terminal'
+import LessonPage, {type LessonStep } from './LessonPage'
 
-const pages = [
+const pages: LessonStep[] = [
     {
         title: "Commit 1: What is Git?",
         text: "According to Wikipedia, Git is a distributed version control software system that is capable of managing versions of source code or data. It is often used to control source code by programmers who are developing software collaboratively.\n\nIf you understood that, congrats! You're smarter than me :D !\n\nIf not, don't worry! Maybe this explanation will help you:\n\nSay you're playing a video game and reach a difficult dungeon. There's a good chance you might die, so before you enter the dungeon, you save your game. Git is basically a saving point for your project, and GitHub stores everything we do in our Git project online."
     },
     {
         title: "Commit 1A: Create a Repository",
-        text: "Let's start with something simple. A repository is a place where we store our project's code and history. We'll try creating a repository locally using the terminal on the right.\n\nTo do this, type '<b>git init</b>' in the terminal.\n\nOnce you see \"Initialized empty Git repository in /project/.git/\" you'll know you successfully created a local repository.\n\nBut, what does the word 'local' mean? It just means the data only exists on your device! So, the repository you created in the terminal only exists on your end.\n\nLet's try another way of creating a repository. What if you created a repository on GitHub and want to access it through an IDE like VS Code?\n\nThis is a really simple process. If you go to your repository and find the green button that says 'Code.' Click on it, and grab the HTTPS link. Once you copy that link, write '<b>git clone &lt;url&gt;</b>' in the terminal.\n\n<b>NOTE:</b> In this tutorial, anything inside &lt; and &gt; means you replace it with your own value. For example, &lt;url&gt; should be replaced with the actual HTTPS link you copied from GitHub. It'll look something like https://github.com/username/repo.git\n\nOnce you reach this point, congrats! You've successfully created a repository."
+        text: "Let's start with something simple. A repository is a place where we store our project's code and history. We'll try creating a repository locally using the terminal on the right.\n\nTo do this, type '<b>git init</b>' in the terminal.\n\nOnce you see \"Initialized empty Git repository in /project/.git/\" you'll know you successfully created a local repository.\n\nBut, what does the word 'local' mean? It just means the data only exists on your device! So, the repository you created in the terminal only exists on your end.\n\nLet's try another way of creating a repository. What if you created a repository on GitHub and want to access it through an IDE like VS Code?\n\nThis is a really simple process. If you go to your repository and find the green button that says 'Code.' Click on it, and grab the HTTPS link. Once you copy that link, write '<b>git clone &lt;url&gt;</b>' in the terminal.\n\n<b>NOTE:</b> In this tutorial, anything inside &lt; and &gt; means you replace it with your own value. For example, &lt;url&gt; should be replaced with the actual HTTPS link you copied from GitHub. It'll look something like https://github.com/username/repo.\n\nOnce you reach this point, congrats! You've successfully created a repository."
     },
     {
         title: "Commit 1B: Repository States",
@@ -33,68 +28,5 @@ const pages = [
 ]
 
 export default function Lesson1() {
-    const navigate = useNavigate()
-    const [pageIndex, setPageIndex] = useState(0)
-
-    const handleNext = () => {
-        if (pageIndex < pages.length - 1) {
-            setPageIndex(pageIndex + 1)
-        } else {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                colors: ['#ffcdb2', '#B5828C', '#E5989B'],
-                zIndex: 999
-            });
-            setTimeout(() => navigate('/lessons'), 3000);
-        }
-    }
-
-    const handleBack = () => {
-        if (pageIndex > 0) setPageIndex(pageIndex - 1);
-    };
-
-    useEffect(() => {
-        const scrollContainer = document.querySelector('.l1box-content');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-    }, [pageIndex]);
-
-    return (
-        <div className="l1-terminal-page">
-            <div className="logo-wrapper">
-                <img src={logoIcon} alt="logo" className="logo-icon" />
-                <span className="logo">git-it!</span>
-            </div>
-            <div className="container">
-                <div className="l1box-container">
-                    <div className="l1box-header">
-                        <div className="red-dot-btn">
-                            <button className="red-dot-btn" onClick={() => navigate('/lessons')}></button>
-                        </div>
-                    </div>
-                    <div className="l1box">
-                        <div className="l1box-content">
-                            <h1 className="l-title">{pages[pageIndex].title}</h1>
-                            <p className="l-text" dangerouslySetInnerHTML={{ __html: pages[pageIndex].text.replace(/\n/g, '<br/>') }} />
-                            <div className="button-row">
-                                {pageIndex > 0 ? (
-                                    <button className="back-btn" onClick={handleBack}>{"<"}</button>
-                                ) : (
-                                    <div className="spacer"></div>
-                                )}
-                                <button className="next-btn" onClick={handleNext}>
-                                    {pageIndex === pages.length - 1 ? "FINISH" : ">"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <Terminal
-                        allowedCommands={['clear', 'cls', 'ls', 'cd', 'cat', 'touch', 'rm', 'mkdir', 'rmdir', 'mv', 'echo', 'git']}
-                        allowedGitSubcommands={['init', 'clone']}
-                        showBranch={false}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+    return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone']} showBranch={false} />
 }

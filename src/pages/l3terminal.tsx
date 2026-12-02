@@ -1,11 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-import './l1terminal.css'
-import logoIcon from '../images/logo.png'
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
-import Terminal from './terminal'
+import LessonPage, {type LessonStep } from './LessonPage'
 
-const pages = [
+const pages: LessonStep[] = [
     {
         title: "Commit 3: How do I make changes?",
         text: "We learned where we should make our changes, but how do we add them to our repository? Unfortunately, your local environment doesn't autosave the changes you make to the code. Meaning, if you don't push your changes, there's a high chance it'll disappear forever.\n\nFor this lesson, let's pretend that we made changes to the code in the <b>lesson3.html</b> file.\n\nFirst, we need to move our changes from the working directory to the staging area (remember these terms from Lesson 1?). To do this, type: <b>git add &lt;file&gt;</b>. In this case, replace &lt;file&gt; with <b>lesson3.html</b>. This will add all the changes from the inputted file to the staging area.\n\nHowever, if you made changes to a lot of files, this can get very tedious! So, we have a neat command to add every change: <b>git add .</b>\n\nThe '.' signals all files. Try it!"
@@ -33,68 +28,5 @@ const pages = [
 ]
 
 export default function Lesson3() {
-    const navigate = useNavigate()
-    const [pageIndex, setPageIndex] = useState(0)
-
-    const handleNext = () => {
-        if (pageIndex < pages.length - 1) {
-            setPageIndex(pageIndex + 1)
-        } else {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                colors: ['#ffcdb2', '#B5828C', '#E5989B'],
-                zIndex: 999
-            });
-            setTimeout(() => navigate('/lessons'), 3000);
-        }
-    }
-
-    const handleBack = () => {
-        if (pageIndex > 0) setPageIndex(pageIndex - 1);
-    };
-
-    useEffect(() => {
-        const scrollContainer = document.querySelector('.l1box-content');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-    }, [pageIndex]);
-
-    return (
-        <div className="l1-terminal-page">
-            <div className="logo-wrapper">
-                <img src={logoIcon} alt="logo" className="logo-icon" />
-                <span className="logo">git-it!</span>
-            </div>
-            <div className="container">
-                <div className="l1box-container">
-                    <div className="l1box-header">
-                        <div className="red-dot-btn">
-                            <button className="red-dot-btn" onClick={() => navigate('/lessons')}></button>
-                        </div>
-                    </div>
-                    <div className="l1box">
-                        <div className="l1box-content">
-                            <h1 className="l-title">{pages[pageIndex].title}</h1>
-                            <p className="l-text" dangerouslySetInnerHTML={{ __html: pages[pageIndex].text.replace(/\n/g, '<br/>') }} />
-                            <div className="button-row">
-                                {pageIndex > 0 ? (
-                                    <button className="back-btn" onClick={handleBack}>{"<"}</button>
-                                ) : (
-                                    <div className="spacer"></div>
-                                )}
-                                <button className="next-btn" onClick={handleNext}>
-                                    {pageIndex === pages.length - 1 ? "FINISH" : ">"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <Terminal
-                        allowedCommands={['clear', 'cls', 'ls', 'cd', 'cat', 'git', 'touch', 'mkdir', 'rmdir', 'rm', 'mv', 'echo']}
-                        allowedGitSubcommands={['status', 'add', 'commit', 'push', 'checkout', 'restore', 'reset', 'revert']}
-                        showBranch={true}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+        return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout', 'status', 'add', 'commit', 'push', 'restore', 'reset', 'revert']} />
 }

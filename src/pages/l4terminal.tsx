@@ -1,11 +1,6 @@
-import { useNavigate } from 'react-router-dom'
-import './l1terminal.css'
-import logoIcon from '../images/logo.png'
-import { useState, useEffect } from 'react'
-import confetti from 'canvas-confetti'
-import Terminal from './terminal'
+import LessonPage, {type LessonStep } from './LessonPage'
 
-const pages = [
+const pages: LessonStep[] = [
     {
         title: "Commit 4: Syncing Changes",
         text: "Yay! You know how to make changes to your file now. :D Now, let’s learn how to pull our teammates’ changes into our changes.\n\nLet’s say your teammate pushed changes onto a branch you are working on now, but you don’t see it on your computer. The command to update and see their changes is <b>git pull</b>.\n\nWhat this does is fetch the latest changes from the remote repository and merge it to your current local branch. So, if your teammate pushed new code into the branch you’re working on, <b>git pull</b> will download their changes and combine them automatically with yours.\n\nTry it out!"
@@ -33,68 +28,5 @@ const pages = [
 ]
 
 export default function Lesson4() {
-    const navigate = useNavigate()
-    const [pageIndex, setPageIndex] = useState(0)
-
-    const handleNext = () => {
-        if (pageIndex < pages.length - 1) {
-            setPageIndex(pageIndex + 1)
-        } else {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                colors: ['#ffcdb2', '#B5828C', '#E5989B'],
-                zIndex: 999
-            });
-            setTimeout(() => navigate('/lessons'), 3000);
-        }
-    }
-
-    const handleBack = () => {
-        if (pageIndex > 0) setPageIndex(pageIndex - 1);
-    };
-
-    useEffect(() => {
-        const scrollContainer = document.querySelector('.l1box-content');
-        if (scrollContainer) scrollContainer.scrollTo(0, 0);
-    }, [pageIndex]);
-
-    return (
-        <div className="l1-terminal-page">
-            <div className="logo-wrapper">
-                <img src={logoIcon} alt="logo" className="logo-icon" />
-                <span className="logo">git-it!</span>
-            </div>
-            <div className="container">
-                <div className="l1box-container">
-                    <div className="l1box-header">
-                        <div className="red-dot-btn">
-                            <button className="red-dot-btn" onClick={() => navigate('/lessons')}></button>
-                        </div>
-                    </div>
-                    <div className="l1box">
-                        <div className="l1box-content">
-                            <h1 className="l-title">{pages[pageIndex].title}</h1>
-                            <p className="l-text" dangerouslySetInnerHTML={{ __html: pages[pageIndex].text.replace(/\n/g, '<br/>') }} />
-                            <div className="button-row">
-                                {pageIndex > 0 ? (
-                                    <button className="back-btn" onClick={handleBack}>{"<"}</button>
-                                ) : (
-                                    <div className="spacer"></div>
-                                )}
-                                <button className="next-btn" onClick={handleNext}>
-                                    {pageIndex === pages.length - 1 ? "FINISH" : ">"}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <Terminal
-                        allowedCommands={['clear', 'cls', 'ls', 'cd', 'cat', 'git', 'touch', 'mkdir', 'rmdir', 'rm', 'mv', 'echo']}
-                        allowedGitSubcommands={['pull', 'fetch', 'merge', 'rebase', 'checkout', 'branch']}
-                        showBranch={true}
-                    />
-                </div>
-            </div>
-        </div>
-    )
+        return <LessonPage pages={pages} allowedGitSubcommands={['init', 'clone', 'branch', 'checkout', 'status', 'add', 'commit', 'push', 'reset', 'revert', 'pull', 'fetch', 'merge', 'rebase', 'restore']} />
 }
